@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Моя игра — Портал</title>
+  <style>
+    :root {
+      --bg: #0f1218;
+      --panel: #181d27;
+      --accent: #4f8cff;
+      --text: #eef2f7;
+      --muted: #9aa6b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--panel);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    header h1 { font-size: 1.15rem; }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { opacity: 0.9; }
+    main {
+      width: min(1100px, 100%);
+      margin: 24px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .info {
+      margin-top: 18px;
+      background: var(--panel);
+      padding: 18px 20px;
+      border-radius: 12px;
+      display: grid;
+      gap: 10px;
+    }
+    .info p { color: var(--muted); line-height: 1.5; }
+    .controls { font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Мопс-зацепер: 1 000 000 км/ч</h1>
+    <button class="btn" id="fullscreenBtn" type="button">На весь экран</button>
+  </header>
+
+  <main>
+    <div class="stage-wrap" id="gameStage">
+      <!-- Замените game/index.html на путь к вашей игре или ссылку на внешний хостинг -->
+      <iframe
+        id="gameFrame"
+        src="game/mops_pc.html"
+        allow="autoplay; fullscreen; gamepad"
+        loading="lazy"
+      ></iframe>
+    </div>
+
+    <section class="info">
+      <h2>Об игре</h2>
+      <p>Удерживай баланс на скоростном поезде, регулируй скорость и не дай мопсу улететь с крыши.</p>
+      <div class="controls"><strong>Управление:</strong> A/D или стрелки / виртуальный джойстик на телефоне.</div>
+    </section>
+  </main>
+
+  <script>
+    const stage = document.getElementById('gameStage');
+    const btn = document.getElementById('fullscreenBtn');
+    btn.addEventListener('click', async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await stage.requestFullscreen();
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    });
+  </script>
+</body>
+</html>
